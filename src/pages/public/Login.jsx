@@ -3,12 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
 import visibilityIcon from "../../assets/visibility.png";
 import invisibilityIcon from "../../assets/invisibility.png";
+import { useApi } from "../../hooks/useApi";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const { loading, error, callApi } = useApi();
 
   const handleForgotPassword = () => {
     const resetEmail = prompt("Enter your email address to reset password:");
@@ -21,22 +23,31 @@ const Login = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (email && password) {
-      // Admin credentials
-      if (email === "admin@gmail.com" && password === "admin123") {
-        alert("Admin Login successful!");
+    if (!email || !password) {
+      alert("Please fill in all fields!");
+      return;
+    }
+
+    try {
+      const response = await callApi("POST", "/auth/login", { email, password });
+      
+      // Save token
+      localStorage.setItem("access_token", response.token);
+      localStorage.setItem("user", JSON.stringify(response.user));
+      
+      alert("Login successful!");
+      
+      // Navigate based on role
+      if (response.user.role === "Admin") {
         navigate("/admindashboard");
-      }
-      // Regular user login
-      else {
-        alert("Login successful!");
+      } else {
         navigate("/dashboard");
       }
-    } else {
-      alert("Please fill in all fields!");
+    } catch (err) {
+      alert(error || "Login failed!");
     }
   };
 
@@ -81,7 +92,9 @@ const Login = () => {
             <span onClick={handleForgotPassword}>Forgot Password?</span>
           </div>
 
-          <button type="submit" className="auth-btn">Login</button>
+          <button type="submit" className="auth-btn" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
         </form>
 
         <span className="auth-footer">

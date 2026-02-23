@@ -1,10 +1,21 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Register.css";
 import visibilityIcon from "../../assets/visibility.png";
 import invisibilityIcon from "../../assets/invisibility.png";
+import { useApi } from "../../hooks/useApi";
 
 const Register = () => {
+  const navigate = useNavigate();
+  const { loading, error, callApi } = useApi();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    dob: "",
+    address: "",
+    role: "Customer"
+  });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [password, setPassword] = useState("");
@@ -47,7 +58,7 @@ const Register = () => {
     validatePhone(value);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!validateEmail(email)) {
@@ -72,9 +83,20 @@ const Register = () => {
       return;
     }
     
-    // Registration logic here
-    alert("Registration successful!");
-    console.log("Registration successful");
+    try {
+      const userData = {
+        ...formData,
+        email,
+        phone,
+        password
+      };
+      
+     await callApi("POST", "/api/auth/register", userData);
+      alert("Registration successful!");
+      navigate("/login");
+    } catch (err) {
+      alert(error || "Registration failed!");
+    }
   };
 
   return (
@@ -86,7 +108,13 @@ const Register = () => {
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label>Full Name</label>
-            <input type="text" placeholder="Your full name" required />
+            <input 
+              type="text" 
+              placeholder="Your full name" 
+              value={formData.name}
+              onChange={(e) => setFormData({...formData, name: e.target.value})}
+              required 
+            />
           </div>
 
           <div className="input-group">
@@ -119,12 +147,23 @@ const Register = () => {
 
           <div className="input-group">
             <label>Date of Birth</label>
-            <input type="date" required />
+            <input 
+              type="date" 
+              value={formData.dob}
+              onChange={(e) => setFormData({...formData, dob: e.target.value})}
+              required 
+            />
           </div>
 
           <div className="input-group">
             <label>Address</label>
-            <input type="text" placeholder="Your address" required />
+            <input 
+              type="text" 
+              placeholder="Your address" 
+              value={formData.address}
+              onChange={(e) => setFormData({...formData, address: e.target.value})}
+              required 
+            />
           </div>
 
           <div className="input-group password-group">
@@ -175,10 +214,13 @@ const Register = () => {
 
           <div className="input-group">
             <label>User Role</label>
-            <select required>
+            <select 
+              value={formData.role}
+              onChange={(e) => setFormData({...formData, role: e.target.value})}
+              required
+              disabled
+            >
               <option>Customer</option>
-              <option>Staff</option>
-              <option>Admin</option>
             </select>
           </div>
 
@@ -187,7 +229,9 @@ const Register = () => {
             <span>I agree to the terms & conditions</span>
           </div>
 
-          <button type="submit" className="auth-btn">Register</button>
+          <button type="submit" className="auth-btn" disabled={loading}>
+            {loading ? "Registering..." : "Register"}
+          </button>
         </form>
 
         <span className="auth-footer">
