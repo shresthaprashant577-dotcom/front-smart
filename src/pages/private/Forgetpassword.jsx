@@ -4,43 +4,58 @@ import "./Forgetpassword.css";
 
 const ForgetPassword = () => {
   const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    if (!email.includes('@')) {
-      alert("Email must contain @");
+    if (!email.includes("@")) {
+      alert("Please enter a valid email address.");
       return;
     }
-    
-    alert(`Password reset link has been sent to ${email}`);
-    setEmail("");
+    setSubmitted(true);
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Forgot Password? 🔒</h2>
-        <p>Enter your email to reset your password</p>
+    <div className="auth-page">
+      <div className="auth-bg">
+        <div className="auth-orb orb-a" />
+        <div className="auth-orb orb-b" />
+      </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <label>Email</label>
-            <input 
-              type="email" 
-              placeholder="Enter your email address" 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required 
-            />
+      <div className="auth-shell single">
+        <section className="auth-card">
+          <div className="auth-header">
+            <h2>Forgot Password</h2>
+            <p>Enter your email to reset your password</p>
           </div>
 
-          <button type="submit" className="auth-btn">Send Reset Link</button>
-        </form>
+          {!submitted ? (
+            <form onSubmit={handleSubmit}>
+              <div className="input-group">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  placeholder="Enter your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
 
-        <span className="auth-footer">
-          Remember your password? <Link to="/login">Login</Link>
-        </span>
+              <button type="submit" className="auth-btn">
+                Send Reset Link
+              </button>
+            </form>
+          ) : (
+            <div className="success-message">
+              Check your email for reset instructions.
+            </div>
+          )}
+
+          <span className="auth-footer">
+            <Link to="/login">Back to Login</Link>
+          </span>
+        </section>
       </div>
     </div>
   );

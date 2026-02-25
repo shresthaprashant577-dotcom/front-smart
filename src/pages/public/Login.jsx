@@ -13,19 +13,12 @@ const Login = () => {
   const { loading, error, callApi } = useApi();
 
   const handleForgotPassword = () => {
-    const resetEmail = prompt("Enter your email address to reset password:");
-    if (resetEmail) {
-      if (resetEmail.includes('@')) {
-        alert(`Password reset link has been sent to ${resetEmail}`);
-      } else {
-        alert("Please enter a valid email address with @");
-      }
-    }
+    navigate("/auth/forgot-password");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!email || !password) {
       alert("Please fill in all fields!");
       return;
@@ -33,15 +26,14 @@ const Login = () => {
 
     try {
       const response = await callApi("POST", "/auth/login", { email, password });
-      
-      // Save token
-      localStorage.setItem("access_token", response.token);
+
+      localStorage.setItem("token", response.token);
       localStorage.setItem("user", JSON.stringify(response.user));
-      
+      localStorage.setItem("role", response.user?.role || "");
+
       alert("Login successful!");
-      
-      // Navigate based on role
-      if (response.user.role === "Admin") {
+
+      if (response.user.role === "ADMIN") {
         navigate("/admindashboard");
       } else {
         navigate("/dashboard");
@@ -52,54 +44,115 @@ const Login = () => {
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Welcome Back ☕</h2>
-        <p>Login to your BiteBrew account</p>
+    <div className="auth-page">
+      <div className="auth-bg">
+        <div className="auth-orb orb-a" />
+        <div className="auth-orb orb-b" />
+      </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <label>Email</label>
-            <input 
-              type="email" 
-              placeholder="Enter your email" 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required 
-            />
-          </div>
-
-          <div className="input-group password-group">
-            <label>Password</label>
-            <div className="password-wrapper">
-              <input 
-                type={showPassword ? "text" : "password"} 
-                placeholder="Enter your password" 
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required 
-              />
-              <img 
-                src={showPassword ? visibilityIcon : invisibilityIcon}
-                alt="toggle"
-                className="toggle-password" 
-                onClick={() => setShowPassword(!showPassword)}
-              />
+      <div className="auth-shell">
+        <section className="auth-brand">
+          <div className="brand-header">
+            <div className="brand-logo">?</div>
+            <div>
+              <div className="brand-name">SmartCafe</div>
+              <div className="brand-tag">Brewed Smarter, Served Better</div>
             </div>
           </div>
 
-          <div className="forgot-password">
-            <span onClick={handleForgotPassword}>Forgot Password?</span>
+          <h1>Welcome Back</h1>
+          <p>Sign in and keep your smart ordering experience running smoothly.</p>
+
+          <div className="brand-benefits">
+            <div className="benefit-card">
+              <div className="benefit-icon">?</div>
+              <div>
+                <h4>Quick Ordering</h4>
+                <span>Your favorites saved and ready.</span>
+              </div>
+            </div>
+            <div className="benefit-card">
+              <div className="benefit-icon">??</div>
+              <div>
+                <h4>Earn Rewards</h4>
+                <span>Every order gets you closer to perks.</span>
+              </div>
+            </div>
+            <div className="benefit-card">
+              <div className="benefit-icon">??</div>
+              <div>
+                <h4>Member Exclusive</h4>
+                <span>Special deals for SmartCafe members.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="auth-card">
+          <div className="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to your account</p>
           </div>
 
-          <button type="submit" className="auth-btn" disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
-          </button>
-        </form>
+          <form onSubmit={handleSubmit}>
+            <div className="input-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
 
-        <span className="auth-footer">
-          Don't have an account? <Link to="/register">Register</Link>
-        </span>
+            <div className="input-group password-group">
+              <div className="input-label-row">
+                <label>Password</label>
+                <button type="button" className="link-btn" onClick={handleForgotPassword}>
+                  Forgot password?
+                </button>
+              </div>
+              <div className="password-wrapper">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <img
+                  src={showPassword ? visibilityIcon : invisibilityIcon}
+                  alt="toggle"
+                  className="toggle-password"
+                  onClick={() => setShowPassword(!showPassword)}
+                />
+              </div>
+            </div>
+
+            <div className="remember-row">
+              <label className="remember-me">
+                <input type="checkbox" />
+                Remember me for 30 days
+              </label>
+            </div>
+
+            <button type="submit" className="auth-btn" disabled={loading}>
+              {loading ? "Logging in..." : "Sign In"}
+            </button>
+
+            <div className="divider"><span>or</span></div>
+
+            <div className="social-grid">
+              <button type="button" className="social-btn">Continue with Google</button>
+              <button type="button" className="social-btn">Continue with Facebook</button>
+            </div>
+          </form>
+
+          <span className="auth-footer">
+            Don&#39;t have an account? <Link to="/register">Sign up</Link>
+          </span>
+        </section>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import "./Payment.css";
 
@@ -8,8 +8,11 @@ export default function Payment() {
   const { cart = [], total = 0, orderType = "", tableNo = "", address = "" } = location.state || {};
 
   const [paymentMethod, setPaymentMethod] = useState("");
-  const [esewaNumber, setEsewaNumber] = useState("");
-  const [khaltiNumber, setKhaltiNumber] = useState("");
+
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const tax = subtotal * 0.05;
+  const deliveryFee = orderType === "delivery" ? 80 : 0;
+  const grandTotal = subtotal + tax + deliveryFee;
 
   const handlePayment = () => {
     if (!paymentMethod) {
@@ -17,125 +20,65 @@ export default function Payment() {
       return;
     }
 
-    if (paymentMethod === "esewa" && !esewaNumber) {
-      alert("Please enter your eSewa number!");
-      return;
-    }
-
-    if (paymentMethod === "khalti" && !khaltiNumber) {
-      alert("Please enter your Khalti number!");
-      return;
-    }
-
-    // Simulate payment processing
-    if (paymentMethod === "cod") {
-      alert("Order placed! Pay cash on delivery.");
-      navigate("/dashboard");
-    } else if (paymentMethod === "esewa") {
-      alert(`Payment of Rs. ${total} via eSewa successful!`);
-      navigate("/dashboard");
-    } else if (paymentMethod === "khalti") {
-      alert(`Payment of Rs. ${total} via Khalti successful!`);
-      navigate("/dashboard");
-    }
+    alert(`Payment method: ${paymentMethod}. Total: Rs. ${grandTotal.toFixed(2)}`);
+    navigate("/dashboard");
   };
 
   return (
     <div className="payment-page">
-      <div className="payment-container">
-        <h2>💳 Payment</h2>
+      <div className="payment-wrapper">
+        <div className="payment-summary">
+          <h2>Order Summary</h2>
 
-        {/* Order Summary */}
-        <div className="order-summary-section">
-          <h3>Order Summary</h3>
-          {cart.length > 0 ? (
-            <>
-              {cart.map((item) => (
+          <div className="summary-list">
+            {cart.length === 0 ? (
+              <p className="empty-state">No items in cart</p>
+            ) : (
+              cart.map((item) => (
                 <div key={item.id} className="summary-item">
-                  <span>{item.qty}x {item.name}</span>
-                  <span>Rs. {item.price * item.qty}</span>
+                  <div>
+                    <strong>{item.name}</strong>
+                    <span className="summary-meta">Qty {item.qty}</span>
+                  </div>
+                  <span>Rs. {(item.price * item.qty).toFixed(2)}</span>
                 </div>
-              ))}
-              <div className="summary-total">
-                <strong>Total Amount:</strong>
-                <strong>Rs. {total}</strong>
+              ))
+            )}
+          </div>
+
+          <div className="summary-totals">
+            <div>
+              <span>Subtotal</span>
+              <span>Rs. {subtotal.toFixed(2)}</span>
+            </div>
+            <div>
+              <span>Tax (5%)</span>
+              <span>Rs. {tax.toFixed(2)}</span>
+            </div>
+            {orderType === "delivery" && (
+              <div>
+                <span>Delivery Fee</span>
+                <span>Rs. {deliveryFee.toFixed(2)}</span>
               </div>
-              <div className="order-details">
-                <p><strong>Order Type:</strong> {orderType === "dinein" ? "🍽️ Dine-In" : "🏠 Home Delivery"}</p>
-                {orderType === "dinein" && <p><strong>Table:</strong> {tableNo}</p>}
-                {orderType === "delivery" && <p><strong>Address:</strong> {address}</p>}
-              </div>
-            </>
-          ) : (
-            <p>No items in cart</p>
-          )}
+            )}
+            <div className="total-line">
+              <span>Total</span>
+              <span>Rs. {grandTotal.toFixed(2)}</span>
+            </div>
+          </div>
         </div>
 
-        {/* Payment Methods */}
         <div className="payment-methods">
-          <h3>Select Payment Method</h3>
-
-          {/* eSewa */}
-          <div className={`payment-option ${paymentMethod === "esewa" ? "selected" : ""}`}>
-            <label>
-              <input
-                type="radio"
-                name="payment"
-                value="esewa"
-                checked={paymentMethod === "esewa"}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-              />
-              <div className="payment-info">
-                <span className="payment-logo">📱</span>
-                <div>
-                  <strong>eSewa</strong>
-                  <p>Pay with eSewa wallet</p>
-                </div>
-              </div>
-            </label>
-            {paymentMethod === "esewa" && (
-              <input
-                type="text"
-                placeholder="Enter eSewa Number"
-                value={esewaNumber}
-                onChange={(e) => setEsewaNumber(e.target.value)}
-                className="payment-input"
-              />
-            )}
+          <div className="payment-header">
+            <h2>Payment Method</h2>
+            <p>
+              {orderType === "delivery" ? "Delivery" : orderType === "dinein" ? "Dine-in" : "Pickup"}
+              {orderType === "delivery" && address ? ` • ${address}` : ""}
+            </p>
           </div>
 
-          {/* Khalti */}
-          <div className={`payment-option ${paymentMethod === "khalti" ? "selected" : ""}`}>
-            <label>
-              <input
-                type="radio"
-                name="payment"
-                value="khalti"
-                checked={paymentMethod === "khalti"}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-              />
-              <div className="payment-info">
-                <span className="payment-logo">💜</span>
-                <div>
-                  <strong>Khalti</strong>
-                  <p>Pay with Khalti wallet</p>
-                </div>
-              </div>
-            </label>
-            {paymentMethod === "khalti" && (
-              <input
-                type="text"
-                placeholder="Enter Khalti Number"
-                value={khaltiNumber}
-                onChange={(e) => setKhaltiNumber(e.target.value)}
-                className="payment-input"
-              />
-            )}
-          </div>
-
-          {/* Cash on Delivery */}
-          <div className={`payment-option ${paymentMethod === "cod" ? "selected" : ""}`}>
-            <label>
+          <div className="method-grid">
+            <label className={`method-card ${paymentMethod === "cod" ? "active" : ""}`}>
               <input
                 type="radio"
                 name="payment"
@@ -143,24 +86,54 @@ export default function Payment() {
                 checked={paymentMethod === "cod"}
                 onChange={(e) => setPaymentMethod(e.target.value)}
               />
-              <div className="payment-info">
-                <span className="payment-logo">💵</span>
-                <div>
-                  <strong>Cash on Delivery</strong>
-                  <p>Pay when you receive</p>
-                </div>
+              <div>
+                <strong>Cash on Delivery (COD)</strong>
+                <span>Pay when order arrives</span>
+              </div>
+            </label>
+
+            <label className={`method-card ${paymentMethod === "khalti" ? "active" : ""}`}>
+              <input
+                type="radio"
+                name="payment"
+                value="khalti"
+                checked={paymentMethod === "khalti"}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+              />
+              <div>
+                <strong>Khalti (Nepali payment)</strong>
+                <span>Mobile payment platform</span>
+              </div>
+            </label>
+
+            <label className={`method-card ${paymentMethod === "esewa" ? "active" : ""}`}>
+              <input
+                type="radio"
+                name="payment"
+                value="esewa"
+                checked={paymentMethod === "esewa"}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+              />
+              <div>
+                <strong>eSewa (Nepali payment)</strong>
+                <span>Online payment service</span>
               </div>
             </label>
           </div>
-        </div>
 
-        {/* Action Buttons */}
-        <div className="payment-actions">
-          <button className="back-btn" onClick={() => navigate(-1)}>
-            ← Back
-          </button>
-          <button className="pay-btn" onClick={handlePayment}>
-            {paymentMethod === "cod" ? "Place Order" : `Pay Rs. ${total}`}
+          {orderType === "delivery" && (
+            <div className="billing-address">
+              <label>Billing Address</label>
+              <input
+                type="text"
+                placeholder="Enter billing address"
+                defaultValue={address}
+              />
+            </div>
+          )}
+
+          <button className="place-order-btn" onClick={handlePayment}>
+            Place Order
           </button>
         </div>
       </div>

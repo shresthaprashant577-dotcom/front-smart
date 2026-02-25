@@ -1,0 +1,91 @@
+.admin-notifications-page {
+  min-height: 100vh;
+  background: oklch(0.15 0.02 30);
+  color: oklch(0.95 0.01 70);
+  padding: 28px;
+  display: grid;
+  gap: 20px;
+  font-family: "Geist", "Segoe UI", sans-serif;
+}
+
+.compose-card {
+  background: oklch(0.2 0.02 30);
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.compose-card textarea {
+  min-height: 120px;
+  border-radius: 10px;
+  border: 1px solid oklch(0.25 0.02 30);
+  background: oklch(0.2 0.02 30);
+  color: oklch(0.95 0.01 70);
+  padding: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.compose-card select,
+.compose-card input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid oklch(0.25 0.02 30);
+  background: oklch(0.2 0.02 30);
+  color: oklch(0.95 0.01 70);
+}
+
+.compose-card button {
+  justify-self: start;
+  background: oklch(0.75 0.12 70);
+  color: #1f1a12;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.scheduled-list {
+  background: oklch(0.2 0.02 30);
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.scheduled-card {
+  display: grid;
+  gap: 8px;
+  border-bottom: 1px solid oklch(0.25 0.02 30);
+  padding-bottom: 12px;
+}
+
+.scheduled-card .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.scheduled-card button {
+  background: transparent;
+  border: 1px solid oklch(0.75 0.12 70);
+  color: oklch(0.75 0.12 70);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.empty {
+  color: oklch(0.8 0.01 70);
+}
+
+@media (max-width: 900px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
