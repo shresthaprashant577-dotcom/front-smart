@@ -1,7 +1,6 @@
 // PrivateRoutes.jsx
 import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import Header from "../components/Header/Header";
 
 const PrivateRoutes = ({ allowedRoles, noHeader }) => {
   const token = localStorage.getItem("token");
@@ -14,18 +13,13 @@ const PrivateRoutes = ({ allowedRoles, noHeader }) => {
   if (allowedRoles && !allowedRoles.includes(role)) {
     // If user tries to access something not allowed
     if (role === "ADMIN") {
-      return <Navigate to="/admindashboard" replace />;
+      return <Navigate to="/admindashboard"  />;
     } else {
-      return <Navigate to="/dashboard" replace />;
+      return <Navigate to="/dashboard"  />;
     }
   }
 
-  return (
-    <>
-      {!noHeader && <Header />}
-      <Outlet />
-    </>
-  );
+  return <Outlet />;
 };
 
 export default PrivateRoutes;

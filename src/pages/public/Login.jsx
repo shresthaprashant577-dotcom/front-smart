@@ -140,13 +140,6 @@ const Login = () => {
             <button type="submit" className="auth-btn" disabled={loading}>
               {loading ? "Logging in..." : "Sign In"}
             </button>
-
-            <div className="divider"><span>or</span></div>
-
-            <div className="social-grid">
-              <button type="button" className="social-btn">Continue with Google</button>
-              <button type="button" className="social-btn">Continue with Facebook</button>
-            </div>
           </form>
 
           <span className="auth-footer">

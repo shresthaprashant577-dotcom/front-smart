@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+.admin-sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: #f3ede6;
+  border-right: 1px solid #e5dacd;
+  padding: 24px 18px;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: #2b2118;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #8b7b6a;
+  margin-bottom: 16px;
+}
+
+.admin-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.admin-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #6e5b4a;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-sidebar__link:hover {
+  background: #e9dfd4;
+  color: #2b2118;
+}
+
+.admin-sidebar__link.is-active {
+  background: #e6dbcf;
+  color: #2b2118;
+  box-shadow: inset 0 0 0 1px #dccbbb;
+}
+
+.admin-sidebar__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar__footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e5dacd;
+  display: grid;
+  gap: 10px;
+}
+
+.admin-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-sidebar__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f3e7db;
+  color: #7a4b24;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.admin-sidebar__meta {
+  display: grid;
+  line-height: 1.2;
+}
+
+.admin-sidebar__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b2118;
+}
+
+.admin-sidebar__role {
+  font-size: 11px;
+  color: #8b7b6a;
+}
+
+.admin-sidebar__logout {
+  border: 1px solid #eadfd3;
+  background: #fbf7f2;
+  color: #6e5b4a;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-sidebar__logout:hover {
+  background: #f2e8de;
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    width: 200px;
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-sidebar {
+    display: none;
+  }
+}

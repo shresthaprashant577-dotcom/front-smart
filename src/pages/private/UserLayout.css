@@ -1,0 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+.user-layout {
+  min-height: 100vh;
+  background: #f7f3ee;
+  color: #2b2118;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+.user-layout__main {
+  min-height: calc(100vh - 56px);
+}

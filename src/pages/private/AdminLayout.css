@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f3ee;
+  color: #2b2118;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+.admin-layout__content {
+  flex: 1;
+  min-height: 100vh;
+  background: #f7f3ee;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #eadfd3;
+  background: #fbf7f2;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.admin-topbar__left,
+.admin-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #2b2118;
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #eadfd3;
+  background: #ffffff;
+  color: #6e5b4a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.admin-layout__main {
+  flex: 1;
+  background: #f7f3ee;
+}

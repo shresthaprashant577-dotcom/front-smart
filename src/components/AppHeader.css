@@ -1,0 +1,131 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #eadfd3;
+  background: #fbf7f2;
+  backdrop-filter: blur(10px);
+}
+
+.app-header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: #2b2118;
+}
+
+.app-header__left,
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #2b2118;
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.app-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 16px;
+}
+
+.app-header__link {
+  text-decoration: none;
+  color: #6e5b4a;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app-header__link:hover {
+  background: #f2e8de;
+  color: #2b2118;
+}
+
+.app-header__link.is-active {
+  background: #e8dcd0;
+  color: #2b2118;
+}
+
+.app-header__icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #eadfd3;
+  background: #ffffff;
+  color: #6e5b4a;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.app-header__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #eadfd3;
+  background: #f3e7db;
+  color: #7a4b24;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.app-header__menu {
+  display: none;
+}
+
+.app-header__mobile {
+  display: none;
+  border-top: 1px solid #eadfd3;
+  padding: 10px 20px;
+  background: #fbf7f2;
+}
+
+.app-header__mobile.is-open {
+  display: grid;
+  gap: 6px;
+}
+
+.app-header__mobile-link {
+  text-decoration: none;
+  color: #6e5b4a;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.app-header__mobile-link.is-active {
+  background: #e8dcd0;
+  color: #2b2118;
+}
+
+@media (max-width: 900px) {
+  .app-header__nav {
+    display: none;
+  }
+
+  .app-header__menu {
+    display: grid;
+  }
+}

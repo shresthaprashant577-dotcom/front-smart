@@ -6,7 +6,6 @@ export default function AdminCustomers() {
   const { callApi } = useApi();
   const [customers, setCustomers] = useState([]);
   const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState("Latest");
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {
@@ -17,73 +16,96 @@ export default function AdminCustomers() {
     load();
   }, [callApi]);
 
-  const filtered = customers
-    .filter((c) => {
-      const term = search.toLowerCase();
-      return (
-        c.firstName?.toLowerCase().includes(term) ||
-        c.lastName?.toLowerCase().includes(term) ||
-        c.email?.toLowerCase().includes(term)
-      );
-    })
-    .sort((a, b) => {
-      if (sortBy === "Latest") return new Date(b.createdAt) - new Date(a.createdAt);
-      return 0;
-    });
+  const filtered = customers.filter((c) => {
+    const term = search.toLowerCase();
+    return (
+      c.firstName?.toLowerCase().includes(term) ||
+      c.lastName?.toLowerCase().includes(term) ||
+      c.email?.toLowerCase().includes(term)
+    );
+  });
 
   return (
-    <div className="admin-customers-page">
-      <header className="customers-header">
-        <h1>Customers</h1>
-        <div className="customers-controls">
-          <input
-            className="search-input"
-            placeholder="Search by name or email"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-            <option>Latest</option>
-            <option>Spending</option>
-            <option>Orders count</option>
-          </select>
-        </div>
-      </header>
+    <div className="admin-customers">
+      <h1>Customers</h1>
 
-      <div className="customers-table">
-        <div className="row header">
-          <span>Customer</span>
-          <span>Email</span>
-          <span>Phone</span>
-          <span>Total Orders</span>
-          <span>Total Spent</span>
-          <span>Last Order</span>
-          <span>Actions</span>
-        </div>
+      <div className="search-box">
+        <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          placeholder="Search customers..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
 
-        {filtered.map((c) => (
-          <div key={c.id} className="row" onClick={() => setSelected(c)}>
-            <span>{c.firstName} {c.lastName}</span>
-            <span>{c.email}</span>
-            <span>{c.phone}</span>
-            <span>{c.totalOrders ?? "--"}</span>
-            <span>Rs. {c.totalSpent ? Number(c.totalSpent).toFixed(2) : "--"}</span>
-            <span>{c.lastOrder ? new Date(c.lastOrder).toLocaleDateString() : "--"}</span>
-            <button className="view-btn">View</button>
-          </div>
-        ))}
+      <div className="card">
+        <div className="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Orders</th>
+                <th>Total Spent</th>
+                <th>Last Order</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((c) => (
+                <tr key={c.id} onClick={() => setSelected(c)}>
+                  <td className="font-medium">{c.firstName} {c.lastName}</td>
+                  <td className="text-muted">{c.phone || "--"}</td>
+                  <td className="text-muted">{c.email}</td>
+                  <td>{c.totalOrders ?? 0}</td>
+                  <td className="font-medium">NPR {c.totalSpent ? Number(c.totalSpent).toLocaleString() : "0"}</td>
+                  <td className="text-muted">{c.lastOrder ? new Date(c.lastOrder).toISOString().slice(0, 10) : "--"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {selected && (
-        <div className="modal-overlay" onClick={() => setSelected(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h3>{selected.firstName} {selected.lastName}</h3>
-            <p><strong>Email:</strong> {selected.email}</p>
-            <p><strong>Phone:</strong> {selected.phone}</p>
-            <p><strong>Address:</strong> {selected.address}</p>
-            <div className="modal-actions">
-              <button>Message</button>
-              <button onClick={() => setSelected(null)}>Close</button>
+        <div className="sheet-overlay" onClick={() => setSelected(null)}>
+          <div className="sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="sheet-header">
+              <h3>{selected.firstName} {selected.lastName}</h3>
+            </div>
+            <div className="sheet-content">
+              <div className="customer-avatar">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+              <div className="customer-info">
+                <p className="customer-name">{selected.firstName} {selected.lastName}</p>
+                <p className="customer-email">{selected.email}</p>
+              </div>
+              <div className="separator"/>
+              <div className="info-grid">
+                <div>
+                  <p className="info-label">Phone</p>
+                  <p className="info-value">{selected.phone || "--"}</p>
+                </div>
+                <div>
+                  <p className="info-label">Total Orders</p>
+                  <p className="info-value">{selected.totalOrders ?? 0}</p>
+                </div>
+                <div>
+                  <p className="info-label">Total Spent</p>
+                  <p className="info-value">NPR {selected.totalSpent ? Number(selected.totalSpent).toLocaleString() : "0"}</p>
+                </div>
+                <div>
+                  <p className="info-label">Last Order</p>
+                  <p className="info-value">{selected.lastOrder ? new Date(selected.lastOrder).toISOString().slice(0, 10) : "--"}</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
