@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Bell, Coffee, Menu, User } from "lucide-react";
 import { useState } from "react";
 import "./AppHeader.css";
@@ -11,7 +11,15 @@ const userNav = [
 
 export function AppHeader() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("role");
+    navigate("/login");
+  };
 
   return (
     <header className="app-header">
@@ -48,6 +56,9 @@ export function AppHeader() {
           <Link to="/dashboard/notifications" className="app-header__icon-btn">
             <Bell size={16} />
           </Link>
+          <button type="button" className="app-header__logout" onClick={handleLogout}>
+            Logout
+          </button>
           <Link to="/dashboard/profile" className="app-header__avatar" aria-label="Profile">
             <User size={16} />
           </Link>
@@ -69,6 +80,16 @@ export function AppHeader() {
             {item.label}
           </Link>
         ))}
+        <button
+          type="button"
+          className="app-header__mobile-link app-header__logout"
+          onClick={() => {
+            setOpen(false);
+            handleLogout();
+          }}
+        >
+          Logout
+        </button>
       </div>
     </header>
   );

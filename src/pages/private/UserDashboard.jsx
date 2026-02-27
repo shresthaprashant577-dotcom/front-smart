@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./UserDashboard.css";
 import { useApi } from "../../hooks/useApi";
 import placeholderImg from "../../assets/cafe.png";
@@ -15,6 +16,9 @@ const categoryIcons = {
 
 export default function UserDashboard() {
   const { callApi } = useApi();
+  const navigate = useNavigate();
+  const apiBase = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+  const publicBase = apiBase.replace(/\/api\/?$/, "");
   const [menuItems, setMenuItems] = useState([]);
   const [cart, setCart] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -28,100 +32,7 @@ export default function UserDashboard() {
       try {
         const res = await callApi("GET", "/menu");
         const data = res.data || [];
-        if (data.length) {
-          setMenuItems(data);
-          return;
-        }
-        setMenuItems([
-          {
-            id: "s1",
-            name: "Espresso",
-            category: "Coffee",
-            description: "Rich, bold single shot of espresso",
-            price: 180,
-            prepTimeMinutes: 3,
-            rating: 4.8,
-            imageUrl: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=900&h=600&fit=crop",
-            isAvailable: true,
-          },
-          {
-            id: "s2",
-            name: "Latte",
-            category: "Coffee",
-            description: "Smooth espresso with silky steamed milk",
-            price: 300,
-            prepTimeMinutes: 5,
-            rating: 4.9,
-            imageUrl: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&h=600&fit=crop",
-            isAvailable: true,
-          },
-          {
-            id: "s3",
-            name: "Brownie",
-            category: "Dessert",
-            description: "Rich chocolate fudge brownie",
-            price: 200,
-            prepTimeMinutes: 2,
-            rating: 4.8,
-            imageUrl: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900&h=600&fit=crop",
-            isAvailable: true,
-          },
-          {
-            id: "s4",
-            name: "Club Sandwich",
-            category: "Food",
-            description: "Triple-decker with chicken, bacon & egg",
-            price: 380,
-            prepTimeMinutes: 12,
-            rating: 4.6,
-            imageUrl: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=900&h=600&fit=crop",
-            isAvailable: true,
-          },
-          {
-            id: "m1",
-            name: "Cappuccino",
-            category: "Coffee",
-            description: "Classic cappuccino with steamed milk foam",
-            price: 280,
-            prepTimeMinutes: 5,
-            rating: 4.7,
-            imageUrl: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&h=600&fit=crop",
-            isAvailable: true,
-          },
-          {
-            id: "m2",
-            name: "Croissant",
-            category: "Snacks",
-            description: "Buttery, flaky French croissant",
-            price: 150,
-            prepTimeMinutes: 2,
-            rating: 4.7,
-            imageUrl: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&h=600&fit=crop",
-            isAvailable: true,
-          },
-          {
-            id: "m3",
-            name: "Cheesecake",
-            category: "Dessert",
-            description: "Creamy cheesecake with berry glaze",
-            price: 350,
-            prepTimeMinutes: 3,
-            rating: 4.9,
-            imageUrl: "https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?w=900&h=600&fit=crop",
-            isAvailable: true,
-          },
-          {
-            id: "m4",
-            name: "Cold Brew",
-            category: "Drinks",
-            description: "Slow-steeped cold brew coffee",
-            price: 320,
-            prepTimeMinutes: 2,
-            rating: 4.6,
-            imageUrl: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&h=600&fit=crop",
-            isAvailable: true,
-          },
-        ]);
+        setMenuItems(data);
       } catch {
         setMenuItems([]);
       }
@@ -134,10 +45,16 @@ export default function UserDashboard() {
     return ["All", ...Array.from(set)];
   }, [menuItems]);
 
-  const specials = useMemo(() => {
-    const byRating = [...menuItems].sort((a, b) => (b.rating || 4.6) - (a.rating || 4.6));
-    return byRating.slice(0, 4);
-  }, [menuItems]);
+  const specials = useMemo(
+    () => menuItems.filter((item) => item.isSpecial),
+    [menuItems]
+  );
+
+  const resolveImageUrl = (url) => {
+    if (!url) return placeholderImg;
+    if (url.startsWith("http") || url.startsWith("data:")) return url;
+    return `${publicBase}${url.startsWith("/") ? "" : "/"}${url}`;
+  };
 
   const filteredItems = useMemo(() => {
     const filtered = menuItems.filter((item) => {
@@ -180,30 +97,32 @@ export default function UserDashboard() {
 
   return (
     <div className="user-dashboard">
-      <section className="specials">
-        <div className="section-title">
-          <span className="section-emoji">🔥</span>
-          <h2>Today's Specials</h2>
-        </div>
-        <div className="specials-row">
-          {specials.map((item) => (
-            <div key={item.id} className="special-card" onClick={() => addToCart(item)}>
-              <div className="special-img">
-                <img src={item.imageUrl || placeholderImg} alt={item.name} />
-                <span className="special-badge">Special</span>
-              </div>
-              <div className="special-body">
-                <h4>{item.name}</h4>
-                <div className="special-meta">
-                  <span>⏱ {item.prepTimeMinutes || 5} min</span>
-                  <span>★ {item.rating || 4.6}</span>
+      {specials.length > 0 && (
+        <section className="specials">
+          <div className="section-title">
+            <span className="section-emoji">🔥</span>
+            <h2>Today's Specials</h2>
+          </div>
+          <div className="specials-row">
+            {specials.map((item) => (
+              <div key={item.id} className="special-card" onClick={() => addToCart(item)}>
+                <div className="special-img">
+                  <img src={resolveImageUrl(item.imageUrl)} alt={item.name} />
+                  <span className="special-badge">Special</span>
                 </div>
-                <div className="special-price">NPR {Number(item.price || 0).toLocaleString()}</div>
+                <div className="special-body">
+                  <h4>{item.name}</h4>
+                  <div className="special-meta">
+                    <span>⏱ {item.prepTimeMinutes || 5} min</span>
+                    <span>★ {item.rating || 4.6}</span>
+                  </div>
+                  <div className="special-price">NPR {Number(item.price || 0).toLocaleString()}</div>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="menu-layout">
         <aside className="categories">
@@ -240,10 +159,10 @@ export default function UserDashboard() {
           </div>
 
           <div className="menu-grid">
-            {filteredItems.map((item) => (
+                  {filteredItems.map((item) => (
               <div key={item.id} className={`menu-card ${item.isAvailable === false ? "unavailable" : ""}`}>
                 <div className="menu-img">
-                  <img src={item.imageUrl || placeholderImg} alt={item.name} />
+                  <img src={resolveImageUrl(item.imageUrl)} alt={item.name} />
                   {item.isAvailable === false && <span className="unavailable-badge">Unavailable</span>}
                 </div>
                 <div className="menu-body">
@@ -312,7 +231,9 @@ export default function UserDashboard() {
                 <span>Total</span>
                 <strong>NPR {Number(cartTotal).toLocaleString()}</strong>
               </div>
-              <button className="checkout-btn">Checkout</button>
+              <button className="checkout-btn" onClick={() => navigate("/dashboard/payment")}>
+                Checkout
+              </button>
             </div>
           )}
         </aside>

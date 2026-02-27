@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import LandingPage from "./pages/public/Landingpage";
+import MenuPreview from "./pages/public/MenuPreview";
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
 import ForgetPassword from "./pages/private/Forgetpassword";
@@ -25,6 +26,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/menu" element={<MenuPreview />} />
 
         <Route element={<PublicRoutes />}>
           <Route path="/login" element={<Login />} />

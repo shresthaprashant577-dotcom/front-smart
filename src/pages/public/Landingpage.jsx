@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Landingpage.css";
 
@@ -57,15 +58,29 @@ const testimonials = [
 ];
 
 export default function LandingPage() {
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className="landing">
       <header className="landing-header">
         <div className="landing-header__inner">
           <div className="landing-logo">BiteBrew</div>
           <nav className="landing-nav">
-            <a href="#features">Features</a>
-            <a href="#menu">Menu</a>
-            <a href="#reviews">Reviews</a>
+            <button type="button" onClick={() => scrollToSection("features")}>Features</button>
+            <button type="button" onClick={() => scrollToSection("menu")}>Menu</button>
+            <button type="button" onClick={() => scrollToSection("reviews")}>Reviews</button>
           </nav>
           <div className="landing-actions">
             <Link to="/login" className="btn ghost">Sign In</Link>
@@ -87,7 +102,7 @@ export default function LandingPage() {
               Skip the queue. Browse our menu, customize your order, and pick it up fresh — or get it delivered to your doorstep in Kathmandu.
             </p>
             <div className="landing-hero__buttons">
-              <Link to="/dashboard" className="btn primary">Order Now</Link>
+              <Link to="/menu" className="btn primary">Order Now</Link>
               <Link to="/register" className="btn outline">Create Account</Link>
             </div>
           </div>
@@ -156,7 +171,7 @@ export default function LandingPage() {
           ))}
         </div>
         <div className="menu-cta">
-          <Link to="/dashboard" className="btn outline">View Full Menu</Link>
+          <Link to="/menu" className="btn outline">View Full Menu</Link>
         </div>
       </section>
 
@@ -207,17 +222,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="landing-cta">
-        <div className="landing-cta__inner">
-          <h2>Ready to Order?</h2>
-          <p>Join thousands of coffee lovers already using BiteBrew to fuel their day.</p>
-          <div className="landing-cta__buttons">
-            <Link to="/dashboard" className="btn light">Start Ordering</Link>
-            <Link to="/register" className="btn outline light">Create Free Account</Link>
-          </div>
-        </div>
-      </section>
-
       <footer className="landing-footer">
         <div className="footer-grid">
           <div>
@@ -226,7 +230,7 @@ export default function LandingPage() {
           </div>
           <div>
             <h4>Quick Links</h4>
-            <Link to="/dashboard">Menu</Link>
+            <Link to="/menu">Menu</Link>
             <Link to="/dashboard/orders">My Orders</Link>
             <Link to="/login">Sign In</Link>
           </div>

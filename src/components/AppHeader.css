@@ -78,6 +78,22 @@
   text-decoration: none;
 }
 
+.app-header__logout {
+  border: 1px solid #eadfd3;
+  background: #ffffff;
+  color: #6e5b4a;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.app-header__logout:hover {
+  background: #f2e8de;
+  color: #2b2118;
+}
+
 .app-header__avatar {
   width: 34px;
   height: 34px;

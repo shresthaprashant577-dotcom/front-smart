@@ -92,6 +92,10 @@
   margin-top: 18px;
 }
 
+.menu-preview .menu-layout {
+  grid-template-columns: 180px minmax(0, 1fr);
+}
+
 .categories h3 {
   font-size: 12px;
   text-transform: uppercase;
@@ -238,6 +242,13 @@
   color: #fff;
   cursor: pointer;
   font-size: 16px;
+}
+
+.menu-preview .menu-footer .order-btn {
+  width: auto;
+  height: auto;
+  padding: 6px 12px;
+  font-size: 12px;
 }
 
 .cart-panel {

@@ -110,7 +110,7 @@ export default function MyOrders() {
               className="view-btn"
               onClick={() => navigate(`/dashboard/order/${order.id}`)}
             >
-              View Details ->
+              View Details &rarr;
             </button>
           </div>
         ))}

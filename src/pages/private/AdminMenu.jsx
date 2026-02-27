@@ -12,6 +12,7 @@ const emptyForm = {
   prepTimeMinutes: 5,
   imageUrl: "",
   isAvailable: true,
+  isSpecial: false,
 };
 
 export default function AdminMenu() {
@@ -52,6 +53,7 @@ export default function AdminMenu() {
       prepTimeMinutes: item.prepTimeMinutes || 5,
       imageUrl: item.imageUrl || "",
       isAvailable: item.isAvailable,
+      isSpecial: Boolean(item.isSpecial),
     });
     setImageFile(null);
     setShowModal(true);
@@ -125,13 +127,14 @@ export default function AdminMenu() {
               }}
             />
             <div className="card-content">
-              <div className="card-header">
-                <div>
-                  <h3>{item.name}</h3>
-                  <p className="category">{item.category}</p>
-                </div>
-                <span className="price">NPR {Number(item.price || 0).toLocaleString()}</span>
+            <div className="card-header">
+              <div>
+                <h3>{item.name}</h3>
+                <p className="category">{item.category}</p>
               </div>
+              {item.isSpecial && <span className="badge special">Special</span>}
+              <span className="price">NPR {Number(item.price || 0).toLocaleString()}</span>
+            </div>
               <div className="prep-time">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="12" cy="12" r="10"/>
@@ -207,6 +210,12 @@ export default function AdminMenu() {
                 <label className="checkbox-label">
                   <input type="checkbox" checked={form.isAvailable} onChange={(e) => setForm({ ...form, isAvailable: e.target.checked })} />
                   Available
+                </label>
+              </div>
+              <div className="form-group">
+                <label className="checkbox-label">
+                  <input type="checkbox" checked={form.isSpecial} onChange={(e) => setForm({ ...form, isSpecial: e.target.checked })} />
+                  Today&#39;s Special
                 </label>
               </div>
             </div>

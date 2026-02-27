@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Login.css";
 import visibilityIcon from "../../assets/visibility.png";
 import invisibilityIcon from "../../assets/invisibility.png";
@@ -10,6 +10,7 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { loading, error, callApi } = useApi();
 
   const handleForgotPassword = () => {
@@ -36,7 +37,8 @@ const Login = () => {
       if (response.user.role === "ADMIN") {
         navigate("/admindashboard");
       } else {
-        navigate("/dashboard");
+        const redirectTo = location.state?.from || "/dashboard";
+        navigate(redirectTo);
       }
     } catch (err) {
       alert(error || "Login failed!");

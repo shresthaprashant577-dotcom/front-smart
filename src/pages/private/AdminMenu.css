@@ -373,6 +373,11 @@
   color: #6e5b4a;
 }
 
+.badge.special {
+  background: #7a4b24;
+  color: #fff;
+}
+
 @media (max-width: 768px) {
   .admin-menu {
     padding: 16px;
